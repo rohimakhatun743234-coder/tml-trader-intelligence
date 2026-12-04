@@ -4,3 +4,272 @@
 @media(max-width:1050px){.sidebar{width:210px}.content{padding:24px 20px}.topbar{padding:0 20px}.metric-grid{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}.alert-panel{min-height:260px}.alert-empty{margin:10px auto}}
 @media(max-width:700px){.sidebar{position:fixed;left:-260px;top:0;bottom:0;width:245px;transition:left .25s;box-shadow:15px 0 40px #0008}.sidebar.open{left:0}.menu-btn{display:inline-block}.topbar{height:58px;padding:0 13px}.top-left,.top-actions{gap:9px}.market-status{display:none}.clock{font-size:10px}.content{padding:20px 13px}.page-heading{align-items:flex-start;gap:12px}.page-heading h1{font-size:21px}.page-heading p{font-size:10px;max-width:260px;line-height:1.5}.heading-actions{flex-direction:column-reverse;align-items:flex-end;gap:8px}.updated-label{font-size:7px}.btn{padding:9px 10px;font-size:9px}.metric-grid{gap:8px}.metric-card{padding:12px;min-height:116px}.metric-value{font-size:18px}.metric-foot span{display:block;margin:4px 0 0}.sparkline{font-size:12px}.panel{padding:13px}.panel-header h2{font-size:13px}.filter-row{align-items:flex-start;flex-direction:column}.news-item{grid-template-columns:48px minmax(0,1fr);gap:8px}.news-item>.impact{grid-column:2}.news-time{font-size:8px}.news-copy h3{font-size:10px}.sample-tag{display:none}.footer{flex-wrap:wrap;line-height:1.5}.footer span:nth-child(2){display:none}.demo-banner{font-size:9px;line-height:1.5}.breadcrumb{font-size:8px}.status-divider{padding:0 4px}}
 @media(max-width:380px){.metric-value{font-size:16px}.metric-card{padding:10px}.page-heading h1{font-size:19px}.heading-actions .updated-label{display:none}.modal-actions{flex-direction:column}}
+/* =====================================
+   TML PROFESSIONAL TERMINAL UI
+   Bloomberg-inspired visual upgrade
+===================================== */
+
+:root {
+  --bg: #070b10;
+  --sidebar: #0a1018;
+  --panel: #0d151f;
+  --panel2: #111c28;
+  --line: #233142;
+  --cyan: #48d5e5;
+  --green: #35d69a;
+  --red: #ff5968;
+  --orange: #ffb84d;
+}
+
+/* Main background */
+body {
+  background:
+    radial-gradient(ellipse at 70% 0%, #10202d 0%, transparent 40%),
+    #070b10;
+  letter-spacing: .1px;
+}
+
+/* Sidebar */
+.sidebar {
+  background: linear-gradient(180deg, #0b131e, #080d14);
+  border-right: 1px solid #26394b;
+}
+
+.brand-mark {
+  border-radius: 5px;
+  box-shadow: 0 0 20px #49c6d844;
+}
+
+.nav-item {
+  border-radius: 4px;
+  font-weight: 600;
+  letter-spacing: .2px;
+}
+
+.nav-item.active {
+  background: linear-gradient(90deg, #163344, #10202c);
+  box-shadow: inset 3px 0 var(--cyan);
+}
+
+/* Top navigation */
+.topbar {
+  background: #0a111a;
+  border-bottom: 1px solid #26394b;
+  box-shadow: 0 5px 20px #0004;
+}
+
+.breadcrumb b {
+  color: var(--cyan);
+}
+
+/* Heading */
+.page-heading h1 {
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-weight: 500;
+}
+
+/* Market cards */
+.metric-card {
+  background: linear-gradient(145deg, #111d29, #0b131d);
+  border: 1px solid #293b4e;
+  border-radius: 5px;
+  transition: .2s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-3px);
+  border-color: #48c9da;
+  box-shadow: 0 8px 25px #0006;
+}
+
+.metric-top {
+  color: #a9bbcd;
+}
+
+.metric-value {
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: -1.2px;
+}
+
+/* Panels */
+.panel {
+  background: linear-gradient(145deg, #101a26, #0b131d);
+  border: 1px solid #26394b;
+  border-radius: 5px;
+  box-shadow: 0 8px 25px #0003;
+}
+
+.panel-header {
+  padding-bottom: 12px;
+  border-bottom: 1px solid #26394b;
+}
+
+.panel-header h2 {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -.2px;
+}
+
+/* News */
+.news-item {
+  padding: 16px 5px;
+  transition: background .2s;
+}
+
+.news-item:hover {
+  background: #172636;
+}
+
+.news-copy h3 {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.news-copy p {
+  color: #93a5b8;
+  line-height: 1.7;
+}
+
+/* Filters */
+.pill {
+  border-radius: 3px;
+  border: 1px solid #293b4e;
+  transition: .2s;
+}
+
+.pill:hover,
+.pill.active {
+  background: #173849;
+  border-color: var(--cyan);
+  color: #8be9f1;
+}
+
+/* Market table */
+table {
+  font-size: 11px;
+}
+
+th {
+  background: #111d29;
+  color: #8fa6bc;
+  padding: 12px 9px;
+}
+
+td {
+  padding: 14px 9px;
+}
+
+tbody tr {
+  transition: background .2s;
+}
+
+tbody tr:hover {
+  background: #172635;
+}
+
+/* Alerts */
+.alert-panel {
+  background: linear-gradient(145deg, #171923, #0e151f);
+}
+
+.live-chip {
+  border: 1px solid #23674e;
+}
+
+.alert-empty {
+  padding: 30px 10px;
+}
+
+.empty-icon {
+  border-color: #3a5065;
+  box-shadow: 0 0 20px #49c6d822;
+}
+
+/* Calendar */
+.calendar-event {
+  padding: 13px 5px;
+}
+
+.calendar-event:hover {
+  background: #172635;
+}
+
+.event-name {
+  font-size: 11px;
+}
+
+.impact-dot {
+  box-shadow: 0 0 10px #ffb84d66;
+}
+
+/* Demo banner */
+.demo-banner {
+  background: #192231;
+  border-color: #4b4029;
+  border-radius: 4px;
+}
+
+/* Buttons */
+.btn,
+.icon-btn {
+  transition: .2s ease;
+}
+
+.btn-outline:hover {
+  background: #173849;
+  box-shadow: 0 0 15px #48c6d822;
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid #202e3d;
+  margin-top: 15px;
+  padding-top: 18px;
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #344b60 #0a1119;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #344b60;
+  border-radius: 5px;
+}
+
+/* Mobile optimization */
+@media(max-width:700px) {
+  .page-heading h1 {
+    font-size: 22px;
+  }
+
+  .metric-card:hover {
+    transform: none;
+  }
+
+  .metric-value {
+    font-size: 19px;
+  }
+
+  .panel {
+    border-radius: 5px;
+  }
+
+  .news-item {
+    padding: 13px 2px;
+  }
+}
+
