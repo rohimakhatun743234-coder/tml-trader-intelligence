@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090e16">
+  <meta name="description" content="TML Trader Intelligence — a multi-market news and alert dashboard.">
+  <title>TML | Trader Intelligence</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="TML home">
+        <span class="brand-mark">T</span>
+        <span><strong>TML</strong><small>TRADER INTELLIGENCE</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span>▦</span> Overview</button>
+        <button class="nav-item" data-view="news"><span>▤</span> Global News <i class="nav-count" id="newsCount">06</i></button>
+        <button class="nav-item" data-view="markets"><span>⌁</span> Markets</button>
+        <button class="nav-item" data-view="calendar"><span>▦</span> Economic Calendar</button>
+        <button class="nav-item" data-view="alerts"><span>◉</span> Alert Center <i class="nav-count alert-count" id="alertCount">0</i></button>
+        <button class="nav-item" data-view="journal"><span>▧</span> Trader Journal</button>
+      </nav>
+      <div class="side-label tools-label">SYSTEM</div>
+      <nav class="nav-list">
+        <button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection"><span class="pulse-dot"></span><span><b>DEMO MODE</b><small>External feeds not connected</small></span></div>
+        <div class="user-mini"><div class="avatar">T</div><span><b>Terminal User</b><small>Local workspace</small></span><span class="more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="top-left">
+          <button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+          <div class="breadcrumb">INTELLIGENCE <span>/</span> <b id="pageTitle">OVERVIEW</b></div>
+        </div>
+        <div class="top-actions">
+          <div class="market-status"><span class="pulse-dot"></span> SYSTEM ONLINE <span class="status-divider">|</span> DEMO DATA</div>
+          <div class="clock" id="clock">--:--:--</div>
+          <button class="icon-btn" id="soundToggle" title="Toggle sound" aria-label="Toggle sound">🔔</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="page-heading">
+          <div><div class="eyebrow">GLOBAL MARKET MONITOR</div><h1 id="headingTitle">Market Overview</h1><p id="headingSubtitle">A unified view of market activity, news flow and risk events.</p></div>
+          <div class="heading-actions"><span class="updated-label">LOCAL PREVIEW <b>●</b></span><button class="btn btn-outline" id="testAlertBtn">▶ Test alert</button></div>
+        </div>
+
+        <div class="demo-banner"><span class="banner-icon">ⓘ</span><span><b>DEMO ENVIRONMENT</b> — Values and headlines on this page are sample data, not live market information.</span><button id="dismissBanner" aria-label="Dismiss">×</button></div>
+
+        <section class="metric-grid" aria-label="Market summary">
+          <article class="metric-card"><div class="metric-top"><span>GOLD / USD</span><span class="metric-icon gold">Au</span></div><div class="metric-value">$2,348.60</div><div class="metric-foot positive">▲ 0.42% <span>Sample session change</span></div><div class="sparkline gold-line">▁▂▂▃▂▄▅▄▆▅▇</div></article>
+          <article class="metric-card"><div class="metric-top"><span>BITCOIN / USD</span><span class="metric-icon btc">₿</span></div><div class="metric-value">$67,420.00</div><div class="metric-foot negative">▼ 0.18% <span>Sample session change</span></div><div class="sparkline blue-line">▇▆▇▅▆▄▅▃▄▂▃</div></article>
+          <article class="metric-card"><div class="metric-top"><span>EUR / USD</span><span class="metric-icon fx">€</span></div><div class="metric-value">1.08426</div><div class="metric-foot positive">▲ 0.11% <span>Sample session change</span></div><div class="sparkline green-line">▂▃▂▄▃▅▄▆▅▇▆</div></article>
+          <article class="metric-card"><div class="metric-top"><span>S&amp;P 500</span><span class="metric-icon stocks">S&amp;P</span></div><div class="metric-value">5,218.40</div><div class="metric-foot positive">▲ 0.26% <span>Sample session change</span></div><div class="sparkline purple-line">▃▂▄▃▅▄▆▅▆▇▆</div></article>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="panel news-panel" id="newsPanel">
+            <div class="panel-header"><div><div class="eyebrow">LATEST INTELLIGENCE</div><h2>Global News Feed</h2></div><button class="text-btn" data-goto="news">VIEW ALL ↗</button></div>
+            <div class="filter-row"><div class="filter-pills" id="newsFilters"><button class="pill active" data-filter="ALL">All</button><button class="pill" data-filter="FOREX">Forex</button><button class="pill" data-filter="GOLD">Gold</button><button class="pill" data-filter="CRYPTO">Crypto</button><button class="pill" data-filter="STOCKS">Stocks</button></div><span class="sample-tag">SAMPLE HEADLINES</span></div>
+            <div class="news-list" id="newsList"></div>
+          </section>
+
+          <section class="panel alert-panel">
+            <div class="panel-header"><div><div class="eyebrow">PRIORITY MONITOR</div><h2>Critical Alerts</h2></div><span class="live-chip"><i></i> MONITORING</span></div>
+            <div class="alert-empty" id="alertEmpty"><div class="empty-icon">◉</div><b>No active critical alerts</b><p>New high-priority events will appear here when connected data sources are added.</p><button class="btn btn-small btn-outline" id="alertTestInline">Run demo alert</button></div>
+            <div id="recentAlerts" class="recent-alerts"></div>
+            <div class="alert-footer"><span>ALERT ENGINE</span><b>READY · LOCAL DEMO</b></div>
+          </section>
+
+          <section class="panel movers-panel">
+            <div class="panel-header"><div><div class="eyebrow">CROSS-ASSET WATCH</div><h2>Market Watchlist</h2></div><button class="text-btn" data-goto="markets">MARKETS ↗</button></div>
+            <div class="table-wrap"><table><thead><tr><th>ASSET</th><th>LAST</th><th>CHANGE</th><th>STATUS</th></tr></thead><tbody id="marketRows"></tbody></table></div>
+          </section>
+
+          <section class="panel calendar-panel">
+            <div class="panel-header"><div><div class="eyebrow">UPCOMING EVENTS</div><h2>Economic Calendar</h2></div><button class="text-btn" data-goto="calendar">CALENDAR ↗</button></div>
+            <div id="calendarPreview" class="calendar-list"></div>
+            <div class="calendar-note">Times shown are illustrative demo times. Connect a calendar provider for verified schedules.</div>
+          </section>
+        </div>
+
+        <footer class="footer"><span>© 2026 TML TRADER INTELLIGENCE</span><span>INFORMATION TOOL · NOT A TRADE EXECUTION SERVICE</span><span>BUILD 0.1.0</span></footer>
+      </section>
+    </main>
+  </div>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <div class="alert-overlay" id="alertOverlay" role="dialog" aria-modal="true" aria-labelledby="alertModalTitle">
+    <div class="alert-modal"><div class="modal-top"><span class="critical-label">● HIGH PRIORITY DEMO</span><button id="closeAlert" class="icon-btn" aria-label="Close alert">×</button></div><div class="siren-symbol">!</div><div class="eyebrow">TML ALERT ENGINE</div><h2 id="alertModalTitle">Critical market event detected</h2><p id="alertModalText">This is a demonstration alert. No live event has been detected.</p><div class="modal-meta"><span>CLASSIFICATION <b>HIGH</b></span><span>SOURCE <b>DEMO SYSTEM</b></span></div><div class="modal-actions"><button class="btn btn-danger" id="muteAlert">MUTE SOUND</button><button class="btn btn-outline" id="ackAlert">ACKNOWLEDGE</button></div></div>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>
