@@ -7,6 +7,7 @@
   <meta name="description" content="TML Trader Intelligence - Multi-market trading dashboard">
   <title>TML | Trader Intelligence</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/gold-orbit.css">
   <script src="https://s3.tradingview.com/tv.js"></script>
 </head>
 <body>
@@ -17,6 +18,7 @@
       <nav>
         <a class="nav-link active" href="#overview">▦ <span>Overview</span></a>
         <a class="nav-link" href="#markets">◈ <span>Markets</span></a>
+        <a class="nav-link" href="#gold-orbit">◎ <span>GOLD ORBIT</span></a>
         <a class="nav-link" href="#news">▤ <span>Global News</span></a>
         <a class="nav-link" href="#calendar">▦ <span>Economic Calendar</span></a>
         <a class="nav-link" href="#alerts">◉ <span>Alert Center</span></a>
@@ -130,10 +132,97 @@
           <div id="savedNote" class="saved-note"></div>
         </section>
 
+<section class="gold-orbit-section" id="gold-orbit">
+
+  <div class="orbit-heading">
+    <div>
+      <span class="eyebrow">TML GLOBAL INTELLIGENCE</span>
+      <h2>GOLD ORBIT</h2>
+      <p>Global Precious Metals Intelligence Network</p>
+    </div>
+    <span class="orbit-status">● ORBIT SYSTEM</span>
+  </div>
+
+  <div class="orbit-dashboard">
+
+    <div class="orbit-globe-panel">
+      <div class="orbit-top-label">
+        <span>GLOBAL GOLD NETWORK</span>
+        <span>3D HOLOGRAPHIC VIEW</span>
+      </div>
+
+      <div id="goldGlobe"></div>
+
+      <div class="orbit-legend">
+        <span>● BULLISH</span>
+        <span>● BEARISH</span>
+        <span>● STABLE</span>
+      </div>
+    </div>
+
+    <div class="orbit-side-panel">
+
+      <div class="orbit-stat">
+        <small>GLOBAL SPOT GOLD</small>
+        <h2 id="orbitGoldPrice">Loading...</h2>
+        <span id="orbitGoldChange">Waiting for market data</span>
+      </div>
+
+      <div class="orbit-stat">
+        <small>HIGHEST MARKET</small>
+        <h3 id="orbitHighest">Calculating...</h3>
+      </div>
+
+      <div class="orbit-stat">
+        <small>LOWEST MARKET</small>
+        <h3 id="orbitLowest">Calculating...</h3>
+      </div>
+
+      <div class="orbit-stat">
+        <small>DATA UPDATED</small>
+        <h3 id="orbitUpdated">Waiting...</h3>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="orbit-market-panel">
+    <div class="panel-head">
+      <div>
+        <b>GLOBAL GOLD MARKET TRACKER</b>
+        <small>International market comparison</small>
+      </div>
+      <span class="live-tag">MARKET DATA</span>
+    </div>
+
+    <div class="orbit-table-wrap">
+      <table class="orbit-table">
+        <thead>
+          <tr>
+            <th>MARKET</th>
+            <th>CURRENCY</th>
+            <th>GOLD RATE / OZ</th>
+            <th>CHANGE</th>
+            <th>STATUS</th>
+          </tr>
+        </thead>
+        <tbody id="orbitMarketRows">
+          <tr>
+            <td colspan="5">Connecting to market data...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+        
         <footer>© 2026 TML Trader Intelligence · Data availability and delays depend on each provider. Not financial advice.</footer>
       </section>
     </main>
   </div>
+  <script src="https://unpkg.com/globe.gl"></script>
+<script src="js/gold-orbit.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
