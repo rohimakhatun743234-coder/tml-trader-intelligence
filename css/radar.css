@@ -1,0 +1,253 @@
+/* =====================================
+   TML TITAN — PREMIUM RADAR SYSTEM
+   Luxury Tactical Command Interface
+===================================== */
+
+:root {
+  --radar-bg: #080b12;
+  --radar-panel: #111824;
+  --radar-border: rgba(201, 164, 92, .28);
+  --radar-gold: #c9a45c;
+  --radar-light: #e5d2a6;
+  --radar-silver: #a9b2c0;
+  --radar-green: #477c69;
+}
+
+/* MAIN RADAR PANEL */
+
+.radar-panel {
+  position: relative;
+  width: 100%;
+  min-height: 460px;
+  padding: 22px;
+  overflow: hidden;
+  color: var(--radar-light);
+  background:
+    linear-gradient(145deg, #151c29, #080b12 75%);
+  border: 1px solid var(--radar-border);
+  border-radius: 18px;
+  box-shadow: 0 15px 45px rgba(0,0,0,.4);
+}
+
+/* HEADER */
+
+.radar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.radar-title {
+  color: var(--radar-light);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.radar-status {
+  color: #76b99b;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+/* RADAR AREA */
+
+.radar-stage {
+  position: relative;
+  width: min(100%, 390px);
+  aspect-ratio: 1;
+  margin: 10px auto 25px;
+  border-radius: 50%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle,
+      rgba(201,164,92,.12) 0 1px,
+      transparent 2px),
+    repeating-radial-gradient(
+      circle,
+      transparent 0 48px,
+      rgba(201,164,92,.2) 49px 50px
+    ),
+    linear-gradient(
+      90deg,
+      transparent 49.8%,
+      rgba(201,164,92,.2) 50%,
+      transparent 50.2%
+    ),
+    linear-gradient(
+      transparent 49.8%,
+      rgba(201,164,92,.2) 50%,
+      transparent 50.2%
+    ),
+    #090f16;
+  border: 1px solid rgba(201,164,92,.48);
+  box-shadow:
+    0 0 30px rgba(201,164,92,.12),
+    inset 0 0 35px rgba(201,164,92,.08);
+}
+
+/* RADAR OUTER RING */
+
+.radar-stage::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border: 1px solid rgba(201,164,92,.16);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* RADAR SWEEP */
+
+.radar-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 285deg,
+    rgba(201,164,92,.02) 300deg,
+    rgba(201,164,92,.12) 330deg,
+    rgba(201,164,92,.45) 359deg,
+    transparent 360deg
+  );
+  animation: radarRotate 5s linear infinite;
+}
+
+@keyframes radarRotate {
+  to { transform: rotate(360deg); }
+}
+
+/* RADAR CENTER */
+
+.radar-center {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--radar-light);
+  box-shadow: 0 0 15px var(--radar-gold);
+}
+
+/* SIGNAL POINTS */
+
+.radar-signal {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--radar-gold);
+  box-shadow: 0 0 12px var(--radar-gold);
+  animation: signalPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes signalPulse {
+  50% {
+    opacity: .35;
+    transform: scale(.65);
+  }
+}
+
+/* SIGNAL LABELS */
+
+.radar-label {
+  position: absolute;
+  color: var(--radar-light);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px var(--radar-gold);
+}
+
+/* INFORMATION CARDS */
+
+.radar-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.radar-info-card {
+  padding: 15px;
+  background: rgba(255,255,255,.025);
+  border: 1px solid var(--radar-border);
+  border-radius: 12px;
+}
+
+.radar-info-card span {
+  display: block;
+  color: var(--radar-silver);
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.radar-info-card strong {
+  color: var(--radar-light);
+  font-size: 18px;
+}
+
+/* FULLSCREEN MODE */
+
+.radar-panel:fullscreen {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  padding: 25px;
+  overflow-y: auto;
+  border: none;
+  border-radius: 0;
+  background: var(--radar-bg);
+}
+
+.radar-panel:fullscreen .radar-stage {
+  width: min(55vh, 520px);
+}
+
+.radar-panel:fullscreen .radar-info-grid {
+  max-width: 900px;
+  margin: 20px auto;
+}
+
+/* FULLSCREEN BUTTON */
+
+.radar-fullscreen-btn {
+  padding: 11px 18px;
+  color: var(--radar-light);
+  background: linear-gradient(135deg, #9e783e, #c9a45c);
+  border: 1px solid var(--radar-light);
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.radar-fullscreen-btn:hover {
+  box-shadow: 0 0 20px rgba(201,164,92,.3);
+  transform: translateY(-2px);
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+  .radar-panel {
+    padding: 14px;
+  }
+
+  .radar-stage {
+    width: min(100%, 330px);
+  }
+
+  .radar-info-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .radar-title {
+    font-size: 15px;
+  }
+  }
