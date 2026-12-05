@@ -371,7 +371,7 @@ refreshData();
 setInterval(refreshData, 120000);
 
 const TITAN_CONFIG = {
-  apiUrl: "https://mndbtzexkwgjxtxwgocu.supabase.co/rest/v1/"
+  apiUrl: "https://mndbtzexkwgjxtxwgocu.supabase.co/rest/v1/market-feed",
   symbol: "XAUUSD",
   interval: "5min"
 };
