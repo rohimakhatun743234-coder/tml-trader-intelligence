@@ -375,17 +375,20 @@ $("refreshBtn").addEventListener(
   refreshData
 );
 
-// TML TITAN MARKET DATA CONFIG
+
+/* TML TITAN CONFIG */
 const TITAN_CONFIG = {
   apiUrl: "https://mndbtzexkwgjxtxwgocu.supabase.co/functions/v1/market-feed",
   symbol: "XAUUSD",
   interval: "5min",
-  anonKey: "sb_publishable_RZ2wRS758ZXlGXZ2rrcU9Q__CP_DM1c"
+  anonKey: "YOUR_NEW_PUBLISHABLE_KEY"
 };
 
-// LOAD MARKET DATA
+/* MARKET DATA ENGINE */
 async function titanLoadMarketData() {
   try {
+    setStatus("CONNECTING TO MARKET DATA ENGINE...");
+
     const params = new URLSearchParams({
       symbol: TITAN_CONFIG.symbol,
       interval: TITAN_CONFIG.interval
@@ -402,13 +405,13 @@ async function titanLoadMarketData() {
     );
 
     if (!response.ok) {
-      throw new Error("HTTP " + response.status);
+      throw new Error(`HTTP ${response.status}`);
     }
 
     const result = await response.json();
 
     if (!Array.isArray(result.candles)) {
-      throw new Error("Invalid market data");
+      throw new Error("Invalid candle data");
     }
 
     window.TML_MARKET_DATA = result;
@@ -437,61 +440,28 @@ async function titanLoadMarketData() {
   }
 }
 
-// START TML TITAN
-initCharts();
-refreshData();
-setInterval(refreshData, 120000);
+/* REFRESH ALL DATA */
+async function refreshData() {
+  setStatus("UPDATING MARKET INTELLIGENCE...");
+  $("lastUpdated").textContent = "Updating...";
 
-// Refresh every 2 minutes
-setInterval(refreshData, 120000);
-const TITAN_CONFIG = {
-  apiUrl: "https://mndbtzexkwgjxtxwgocu.supabase.co/functions/v1/market-feed",
-  symbol: "XAUUSD",
-  interval: "5min",
-  anonKey: "sb_publishable_RZ2wRS758ZXlGXZ2rrcU9Q__CP_DM1c"
-};
-async function titanLoadMarketData() {
-  const status = document.getElementById("market-status");
+  await Promise.allSettled([
+    loadCrypto(),
+    loadFX(),
+    loadNews(),
+    titanLoadMarketData()
+  ]);
 
-  try {
-    if (status) status.textContent = "CONNECTING...";
-
-    const response = await fetch(
-      `${TITAN_CONFIG.apiUrl}?symbol=${TITAN_CONFIG.symbol}&interval=${TITAN_CONFIG.interval}`
-    );
-
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-
-    const result = await response.json();
-
-    if (!result.candles || !Array.isArray(result.candles)) {
-      throw new Error("Invalid market data");
-    }
-
-    window.TML_MARKET_DATA = result;
-
-    if (status) {
-      status.textContent = result.verification?.freshness_status ===
-        "FRESH_BY_TIMESTAMP"
-        ? "DATA RECEIVED · LIVE UNVERIFIED"
-        : "STALE DATA WARNING";
-    }
-
-    document.dispatchEvent(
-      new CustomEvent("tml-market-data-updated", {
-        detail: result
-      })
-    );
-
-    console.log("TML MARKET DATA:", result);
-
-  } catch (error) {
-    if (status) status.textContent = "CONNECTION ERROR";
-    console.error("TML DATA ERROR:", error);
-  }
+  $("lastUpdated").textContent =
+    "Updated " + new Date().toLocaleTimeString("en-GB");
 }
 
-titanLoadMarketData();
+/* REFRESH BUTTON */
+$("refreshBtn").addEventListener("click", refreshData);
 
+/* START TML TITAN */
+initCharts();
+refreshData();
+
+/* AUTO REFRESH */
+setInterval(refreshData, 120000);
