@@ -337,8 +337,20 @@ try {
   console.error(error);
 }
 
-// REFRESH ALL DATA
 async function refreshData() {
+  setStatus("Updating market intelligence...");
+  $("lastUpdated").textContent = "Updating...";
+
+  await Promise.allSettled([
+    loadCrypto(),
+    loadFX(),
+    loadNews(),
+    titanLoadMarketData()
+  ]);
+
+  $("lastUpdated").textContent =
+    "Updated " + new Date().toLocaleTimeString("en-GB");
+}{
   setStatus("Updating data from providers...");
 
   $("lastUpdated").textContent = "Updating...";
@@ -363,9 +375,72 @@ $("refreshBtn").addEventListener(
   refreshData
 );
 
-// START TML
+// TML TITAN MARKET DATA CONFIG
+const TITAN_CONFIG = {
+  apiUrl: "https://mndbtzexkwgjxtxwgocu.supabase.co/functions/v1/market-feed",
+  symbol: "XAUUSD",
+  interval: "5min",
+  anonKey: "sb_publishable_RZ2wRS758ZXlGXZ2rrcU9Q__CP_DM1c"
+};
+
+// LOAD MARKET DATA
+async function titanLoadMarketData() {
+  try {
+    const params = new URLSearchParams({
+      symbol: TITAN_CONFIG.symbol,
+      interval: TITAN_CONFIG.interval
+    });
+
+    const response = await fetch(
+      `${TITAN_CONFIG.apiUrl}?${params.toString()}`,
+      {
+        headers: {
+          apikey: TITAN_CONFIG.anonKey,
+          Authorization: `Bearer ${TITAN_CONFIG.anonKey}`
+        }
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+
+    const result = await response.json();
+
+    if (!Array.isArray(result.candles)) {
+      throw new Error("Invalid market data");
+    }
+
+    window.TML_MARKET_DATA = result;
+
+    const fresh =
+      result.verification?.freshness_status ===
+      "FRESH_BY_TIMESTAMP";
+
+    setStatus(
+      fresh
+        ? "XAUUSD DATA RECEIVED · LIVE UNVERIFIED"
+        : "XAUUSD DATA STALE · CHECK CONNECTION"
+    );
+
+    document.dispatchEvent(
+      new CustomEvent("tml-market-data-updated", {
+        detail: result
+      })
+    );
+
+    console.log("TML TITAN MARKET DATA:", result);
+
+  } catch (error) {
+    setStatus("SUPABASE CONNECTION ERROR");
+    console.error("TML MARKET DATA ERROR:", error);
+  }
+}
+
+// START TML TITAN
 initCharts();
 refreshData();
+setInterval(refreshData, 120000);
 
 // Refresh every 2 minutes
 setInterval(refreshData, 120000);
