@@ -381,7 +381,7 @@ const TITAN_CONFIG = {
   apiUrl: "https://mndbtzexkwgjxtxwgocu.supabase.co/functions/v1/market-feed",
   symbol: "XAUUSD",
   interval: "5min",
-  anonKey: "YOUR_NEW_PUBLISHABLE_KEY"
+  anonKey: "sb_publishable_RZ2wRS758ZXlGXZ2rrcU9Q__CP_DM1c"
 };
 
 /* MARKET DATA ENGINE */
