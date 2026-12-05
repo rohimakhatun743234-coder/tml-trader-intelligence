@@ -369,13 +369,12 @@ refreshData();
 
 // Refresh every 2 minutes
 setInterval(refreshData, 120000);
-
 const TITAN_CONFIG = {
   apiUrl: "https://mndbtzexkwgjxtxwgocu.supabase.co/functions/v1/market-feed",
   symbol: "XAUUSD",
-  interval: "5min"
+  interval: "5min",
+  anonKey: "sb_publishable_RZ2wRS758ZXlGXZ2rrcU9Q__CP_DM1c"
 };
-
 async function titanLoadMarketData() {
   const status = document.getElementById("market-status");
 
