@@ -369,3 +369,55 @@ refreshData();
 
 // Refresh every 2 minutes
 setInterval(refreshData, 120000);
+
+const TITAN_CONFIG = {
+  apiUrl: "https://mndbtzexkwgjxtxwgocu.supabase.co/rest/v1/"
+  symbol: "XAUUSD",
+  interval: "5min"
+};
+
+async function titanLoadMarketData() {
+  const status = document.getElementById("market-status");
+
+  try {
+    if (status) status.textContent = "CONNECTING...";
+
+    const response = await fetch(
+      `${TITAN_CONFIG.apiUrl}?symbol=${TITAN_CONFIG.symbol}&interval=${TITAN_CONFIG.interval}`
+    );
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const result = await response.json();
+
+    if (!result.candles || !Array.isArray(result.candles)) {
+      throw new Error("Invalid market data");
+    }
+
+    window.TML_MARKET_DATA = result;
+
+    if (status) {
+      status.textContent = result.verification?.freshness_status ===
+        "FRESH_BY_TIMESTAMP"
+        ? "DATA RECEIVED · LIVE UNVERIFIED"
+        : "STALE DATA WARNING";
+    }
+
+    document.dispatchEvent(
+      new CustomEvent("tml-market-data-updated", {
+        detail: result
+      })
+    );
+
+    console.log("TML MARKET DATA:", result);
+
+  } catch (error) {
+    if (status) status.textContent = "CONNECTION ERROR";
+    console.error("TML DATA ERROR:", error);
+  }
+}
+
+titanLoadMarketData();
+
